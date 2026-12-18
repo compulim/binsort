@@ -198,3 +198,31 @@ scenario(
   },
   NodeTest
 );
+
+scenario(
+  'split bin',
+  bdd => {
+    bdd
+      .given('a BinSort', () => {
+        const binSort = new BinSort<number>((x, y) => x - y, { maxQuorum: 2 });
+
+        return { binSort };
+      })
+      .when('prepopulated', precondition => {
+        precondition.binSort.add(1);
+        precondition.binSort.add(2);
+        precondition.binSort.add(3);
+      })
+      .then('should have split', precondition => assert.deepEqual(precondition.binSort.values(), [[1, 2], [3]]))
+      .when('an element is added', precondition => {
+        precondition.binSort.add(4);
+      })
+      .then('should match', precondition =>
+        assert.deepEqual(precondition.binSort.values(), [
+          [1, 2],
+          [3, 4]
+        ])
+      );
+  },
+  NodeTest
+);

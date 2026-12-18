@@ -9,7 +9,7 @@ See [`DESIGN.md`](./DESIGN.md) for details.
 ```ts
 import { getKey, BinSort } from 'binsort';
 
-const binSort = new BinSort<number>((x, y) => x - y, { maxQuorum: 2_000 });
+const binSort = new BinSort<number>((x, y) => x - y, { maxQuorum: 100 }); // Maximum quorum default to 100.
 
 binSort.add(2);
 binSort.add(1);
@@ -19,9 +19,48 @@ const bins = binSort.values(); // Live, read-only array of bins, each bin is a l
 
 bins; // [[1]]
 bins.flat(); // [1]
-getKey(bins[0]); // A new object is returned after the bin has changed.
-getKey(bins); // A new object is returned after any value is added or deleted, same as `binSort.key`.
-binSort.key; // A new object is returned after any value is added or deleted.
+```
+
+### Equality check
+
+```ts
+getKey(binSort.values()); // A new object is returned after any value is added or deleted.
+getKey(binSort.values()[0]); // A new object is returned after the bin has changed.
+```
+
+### Splitting bins
+
+When number of items are larger than `maxQuorum`, the bin will be split into half:
+
+```ts
+const binSort = new BinSort<number>((x, y) => x - y, { maxQuorum: 2 });
+
+binSort.add(1); // [[1]]
+binSort.add(2); // [[1, 2]]
+binSort.add(3); // Bin split into half: [[1, 2], [3]]
+
+const parentBinKey = getKey(binSort.values());
+const firstBinKey = getKey(binSort.values()[0]);
+const secondBinKey = getKey(binSort.values()[1]);
+
+binSort.add(4); // [[1, 2], [3, 4]]
+
+assert.notEqual(parentBinKey, getKey(binSort.values())); // [[1, 2], [3]] -> [[1, 2], [3, 4]].
+assert.equal(firstBinKey, getKey(binSort.values()[0])); // [1, 2] -> no change, key stay the same.
+assert.notEqual(secondBinKey, getKey(binSort.values()[1])); // [3] -> [3, 4].
+```
+
+### Emptying bins
+
+When bins are emptied, it will be removed:
+
+```ts
+const binSort = new BinSort<number>((x, y) => x - y, { maxQuorum: 2 });
+
+binSort.add(1); // [[1]]
+binSort.add(2); // [[1, 2]]
+binSort.add(3); // [[1, 2], [3]]
+binSort.delete(3); // [[1, 2]]
 ```
 
 ### Mapper
@@ -36,6 +75,11 @@ binSort.add(entry); // Mapper is called once here.
 binSort.values().flat(); // ['a']
 binSort.delete(entry); // Requires the original value, mapper is not called.
 ```
+
+## Performance Notes
+
+- `add()` is `O(log N)` (insertion sort via binary search)
+- `delete()` is `O(log N)` (binary search)
 
 ## Notes
 
