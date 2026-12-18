@@ -80,6 +80,7 @@ binSort.delete(entry); // Requires the original value, mapper is not called.
 
 - `add()` is `O(log N)` (insertion sort via binary search)
 - `delete()` is `O(log N)` (binary search)
+- `mapper` is called once per add
 
 ## Notes
 
