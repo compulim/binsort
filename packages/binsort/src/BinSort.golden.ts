@@ -1,5 +1,6 @@
 import { scenario } from '@testduet/given-when-then';
 import assert from 'node:assert';
+// eslint-disable-next-line import/no-namespace
 import * as NodeTest from 'node:test';
 import { getKey } from './getKey.ts';
 import { BinSort } from './BinSort.ts';
