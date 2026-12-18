@@ -1,7 +1,7 @@
 {
   "name": "binsort",
   "version": "0.0.0-0",
-  "description": "",
+  "description": "A binned insertion-sorted list for high performance UI need.",
   "publishConfig": {
     "access": "public"
   },
@@ -50,8 +50,8 @@
   },
   "author": "William Wong (https://github.com/compulim)",
   "devDependencies": {
-    "@compulim/common": "^0.0.0-0",
-    "@compulim/test-harness": "^0.0.0-0",
+    "@compulim/common": "0.0.0-0",
+    "@compulim/test-harness": "0.0.0-0",
     "@happy-dom/global-registrator": "^21.0.4",
     "@testduet/given-when-then": "^0.1.0",
     "@tsconfig/recommended": "^1.0.14",
