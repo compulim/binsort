@@ -11,6 +11,8 @@
     "types": []
   },
   "exclude": [
+    "**/*.benchmark.ts",
+    "**/*.golden.ts",
     "__tests__/**/*.cjs",
     "__tests__/**/*.cts",
     "__tests__/**/*.js",
